@@ -316,7 +316,13 @@ docs/        phase log and learnings
 
 ## Data and credits
 
-Point-by-point and match data from Jeff Sackmann's `tennis_slam_pointbypoint`,
-`tennis_pointbypoint` and `tennis_atp` repositories (CC BY-NC-SA 4.0). Odds from
-Betfair Historical Data. No match footage or Betfair files are committed; the vision
+Point-by-point and match data were collected by Jeff Sackmann (`tennis_slam_pointbypoint`,
+`tennis_atp`, CC BY-NC-SA 4.0). His GitHub repositories were taken down in autumn 2026,
+so `scripts/download_data.sh` now fetches an archival mirror
+([Aneeshers/tennis-sackmann-archive](https://github.com/Aneeshers/tennis-sackmann-archive),
+slam snapshot October 2024, ATP June 2026). The mirror isn't endorsed by Sackmann. The
+point-by-point loader rebuilds every match's score and records any disagreement with the
+source files, which gives an independent check on the copy (2023 Wimbledon: 249 of 254
+singles matches clean; the rest are retirements). Singles coverage: all four slams
+2011-2019, then Wimbledon and the US Open only (2022-2024). Odds from Betfair Historical Data. No match footage or Betfair files are committed; the vision
 work will publish derived features and plots only.
