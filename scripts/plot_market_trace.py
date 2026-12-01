@@ -38,6 +38,14 @@ def main(argv: list[str] | None = None) -> Path:
 
     interim = Path(args.interim)
     cat = load_catalogue(args.catalogue)
+    if cat.empty:
+        raise SystemExit(
+            f"{args.catalogue} has no linked matches, so there is nothing to plot. "
+            "Check that Betfair files for the same tournament are in data/raw/betfair/ "
+            "and re-run `just data`."
+        )
+    if args.market_id is not None and not (cat.market_id == args.market_id).any():
+        raise SystemExit(f"market {args.market_id} is not in {args.catalogue}")
     row = cat.iloc[0] if args.market_id is None else cat[cat.market_id == args.market_id].iloc[0]
     bf = pd.read_parquet(interim / "betfair.parquet")
     pts = pd.read_parquet(interim / "points.parquet")

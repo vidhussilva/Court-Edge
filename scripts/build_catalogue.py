@@ -35,6 +35,11 @@ def main(argv: list[str] | None = None) -> pd.DataFrame:
     points = pd.concat([f[0] for f in frames], ignore_index=True)
     matches = pd.concat([f[1] for f in frames], ignore_index=True)
     bf = betfair.parse_path(args.betfair)
+    if bf.empty:
+        print(
+            f"WARNING: no Betfair tennis MATCH_ODDS markets found under {args.betfair}. "
+            "Download the BASIC .tar from historicdata.betfair.com and copy it there."
+        )
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
