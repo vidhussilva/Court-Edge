@@ -12,9 +12,6 @@ probability model of tennis scoring, a backtester that replays Betfair Exchange 
 honestly, and a vision pipeline that turns broadcast footage into per-point
 measurements of how each player is moving.
 
-This is a research project and runs in simulation only. Nothing here connects to a
-betting account or places a bet.
-
 ---
 
 ## Where it stands
